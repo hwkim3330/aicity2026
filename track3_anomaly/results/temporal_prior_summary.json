@@ -1,7 +1,7 @@
 {
  "protocol": {
   "splits": 5,
-  "grouping": "video_id (video-grouped, no video spans train and test)",
+  "grouping": "video_id (clip-level, no clip spans train and test)",
   "seed": 42,
   "random_draws_per_split": 20,
   "objective": "maximize mean IoU on the split's training half",

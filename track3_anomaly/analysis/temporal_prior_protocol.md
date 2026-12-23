@@ -25,7 +25,9 @@ for any row except `vlm` and `vlm_prior_blend`.
 
 - Source: `ise-ice-lab/PSI_VQA`, `train/temporal_localization.json`
   (227 items) and `train/videos/temporal/*.mp4` (227 clips).
-- One item per clip, so the 227 items span 227 distinct videos.
+- One item per clip, so the 227 items span 227 distinct clips. By file name
+  (`video_XXXX_cN.mp4`) they appear to come from 203 source videos; 21 of those
+  have more than one clip (45 clips).
 - Ground truth is `{"start": "MM:SS.ss", "end": "MM:SS.ss"}` with
   hundredth-of-a-second resolution; both endpoints are parsed to float seconds.
 - Clip duration comes from `ffprobe -show_entries format=duration` and is
@@ -33,10 +35,14 @@ for any row except `vlm` and `vlm_prior_blend`.
 
 ## Splits
 
-- 5 folds, **video-grouped**: no video contributes to both the training and the
-  held-out half of a split. PSI temporal happens to be one item per video, but
-  the grouping is applied explicitly so the protocol stays correct if that
-  changes.
+- 5 folds, grouped by `video_id`, which identifies a **clip**: no clip
+  contributes to both the training and the held-out half of a split. Clips that
+  share a source video are not kept together, so a source video can appear in
+  both halves.
+- Check with source-grouped folds (`_cN.mp4` stripped from `video_id` before the
+  folds are built, seed 42): centered 0.5201, global 0.5369, duration-stratified
+  0.5588, against 0.5200, 0.5369 and 0.5566 with clip folds. The ordering does
+  not change. Raised in issue #1.
 - Fold assignment: `numpy.random.RandomState(42).permutation(n_videos)`,
   then `order[k::5]` for fold `k`. Seed is `--seed`, default 42.
 - Resulting sizes: 181/46, 181/46, 182/45, 182/45, 182/45 (train/held-out).

@@ -252,8 +252,8 @@ def main():
                     continue          # unparseable model output -> treated as absent
         print(f"[info] {len(vlm)} parseable VLM predictions loaded", file=sys.stderr)
 
-    # video-grouped folds (PSI temporal is 1 item per video, but group anyway
-    # so the protocol stays correct if that ever changes)
+    # folds grouped by video_id, which is a clip: clips cut from one source video
+    # (video_XXXX_cN) are not kept together, see temporal_prior_protocol.md
     videos = sorted({r["video_id"] for r in records})
     rng = np.random.RandomState(args.seed)
     order = rng.permutation(len(videos))
@@ -327,7 +327,7 @@ def main():
     json.dump({
         "protocol": {
             "splits": args.folds,
-            "grouping": "video_id (video-grouped, no video spans train and test)",
+            "grouping": "video_id (clip-level, no clip spans train and test)",
             "seed": args.seed,
             "random_draws_per_split": args.random_draws,
             "objective": "maximize mean IoU on the split's training half",
