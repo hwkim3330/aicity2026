@@ -15,7 +15,7 @@ helped.
 
 ### A1. PSI temporal localization: what the score actually comes from
 
-Same 227 labelled training clips, same 5 video-grouped splits, same seed. Every
+Same 227 labelled training clips, same 5 clip-grouped splits, same seed (clips cut from one source video are not kept together; the source-grouped check is in the protocol). Every
 parameterized method is refitted on each split's training half only and scored
 on the held-out half. Full protocol, search spaces, and per-split fitted
 parameters: [`track3_anomaly/analysis/temporal_prior_protocol.md`](track3_anomaly/analysis/temporal_prior_protocol.md).
@@ -102,7 +102,7 @@ demonstrated gain.
 
 ### A4. Open QA cue count
 
-Video-grouped 5-fold CV over the PSI training split, greedy forward selection
+Clip-grouped 5-fold CV over the PSI training split, greedy forward selection
 of a fixed cue set per question direction, selected under the pessimistic
 metric variant (one-to-one matching, macro averaging) and reported under all
 four plausible variants of the unpublished official Cue-F1 implementation.

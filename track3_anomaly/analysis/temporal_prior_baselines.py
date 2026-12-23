@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Video-grouped cross-validation of the PSI-VQA temporal-localization prior.
+"""Clip-grouped cross-validation of the PSI-VQA temporal-localization prior.
 
 Every parameterized baseline is re-fitted from scratch on each split's
 TRAINING half only and scored on that split's held-out half. No parameter is
@@ -352,7 +352,7 @@ def main():
     }, open(args.out_json, "w"), indent=1)
 
     width = max(len(c) for c in cols)
-    print(f"{len(records)} items / {len(videos)} videos, {args.folds} video-grouped splits")
+    print(f"{len(records)} items / {len(videos)} videos, {args.folds} clip-grouped splits")
     for c in cols:
         flag = "  (NOT held out)" if c == "shipped_prior_full_fit" else ""
         print(f"  {c:<{width}}  mIoU {summary[c]['mean']:.4f} "
